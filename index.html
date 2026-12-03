@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عيد ميلاد نونو — فادي 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-beige: #f6efe6;
+      --bg-warm: #efe4d6;
+      --card-bg: #fffcf8;
+      --brown-dark: #4a3525;
+      --brown-mid: #7a583f;
+      --brown-soft: #a67c5b;
+      --gold: #d4a349;
+      --gold-light: #f3d68a;
+      --shadow-soft: 0 12px 32px rgba(74, 53, 37, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #fbf6ef 0%, var(--bg-beige) 55%, var(--bg-warm) 100%);
+      color: var(--brown-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding-bottom: 92px;
+    }
+
+    /* قلوب بني صغنونة بتتحرك باستمرار */
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: var(--brown-soft);
+      opacity: 0.28;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% { opacity: 0.32; }
+      50% {
+        transform: translateY(-50vh) translateX(18px) rotate(12deg) scale(1.05);
+        opacity: 0.28;
+      }
+      85% { opacity: 0.25; }
+      100% {
+        transform: translateY(-108vh) translateX(-14px) rotate(-10deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    /* زينة جولد */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .gold-piece {
+      position: absolute;
+      top: -24px;
+      border-radius: 3px;
+      background: linear-gradient(135deg, #fff0b8, #d4a349, #9f6f1b);
+      box-shadow: 0 2px 6px rgba(159, 111, 27, 0.25);
+      animation: goldFall linear forwards;
+    }
+
+    @keyframes goldFall {
+      0% {
+        transform: translateY(-20px) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) rotate(720deg) scale(0.8);
+        opacity: 0;
+      }
+    }
+
+    /* زرار الصوت الدائري فوق على الشمال */
+    .audio-btn {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 2px solid rgba(166, 124, 91, 0.35);
+      color: var(--brown-dark);
+      box-shadow: 0 6px 18px rgba(74, 53, 37, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 100;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .audio-btn:hover {
+      transform: scale(1.08);
+      background: #fff7ec;
+    }
+
+    .audio-btn.playing {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 5px rgba(212, 163, 73, 0.18), 0 6px 18px rgba(74, 53, 37, 0.15);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 76px 18px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 24px 20px;
+      border: 1.5px solid rgba(166, 124, 91, 0.18);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    /* جملة البداية */
+    .intro-banner {
+      background: linear-gradient(145deg, #fffdf9, #f7ede0);
+      border-radius: 26px;
+      padding: 22px 18px;
+      text-align: center;
+      border: 1.5px solid rgba(166, 124, 91, 0.22);
+      box-shadow: var(--shadow-soft);
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+
+    .intro-banner h1 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      line-height: 1.7;
+    }
+
+    .scroll-hint {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--brown-mid);
+      animation: bounceDown 1.8s ease-in-out infinite;
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* بوبو ودودو أنيميشن */
+    .bubu-dudu-stage {
+      position: relative;
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px auto 4px;
+      cursor: pointer;
+    }
+
+    .kiss-heart {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+      opacity: 0;
+      animation: kissPop 2.6s ease-in-out infinite;
+    }
+
+    @keyframes kissPop {
+      0%, 35% { opacity: 0; transform: translate(-50%, 8px) scale(0.6); }
+      55% { opacity: 1; transform: translate(-50%, -10px) scale(1.2); }
+      85%, 100% { opacity: 0; transform: translate(-50%, -26px) scale(0.85); }
+    }
+
+    .bubu-mover {
+      animation: bubuKissMove 2.6s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    @keyframes bubuKissMove {
+      0%, 35% { transform: translateX(0) rotate(0deg); }
+      55%, 70% { transform: translateX(18px) rotate(-6deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+
+    .dudu-mover {
+      animation: duduBlush 2.6s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    @keyframes duduBlush {
+      0%, 45% { transform: scale(1); }
+      60%, 75% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    /* بوكس الهدايا */
+    .gift-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      margin-bottom: 14px;
+    }
+
+    .gift-box-wrap {
+      position: relative;
+      width: 130px;
+      height: 120px;
+      margin: 0 auto 18px;
+      cursor: pointer;
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 14px;
+      left: 5px;
+      width: 120px;
+      height: 28px;
+      background: linear-gradient(135deg, #e7b5ac, #c9867b);
+      border-radius: 10px;
+      border: 2px solid var(--brown-dark);
+      z-index: 3;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+    }
+
+    .gift-lid::after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 30px;
+      background: linear-gradient(135deg, #ffe299, var(--gold));
+      border-left: 2px solid var(--brown-dark);
+      border-right: 2px solid var(--brown-dark);
+    }
+
+    .gift-body {
+      position: absolute;
+      bottom: 6px;
+      left: 11px;
+      width: 108px;
+      height: 74px;
+      background: linear-gradient(180deg, #f3c8c0, #d8988d);
+      border-radius: 12px;
+      border: 2px solid var(--brown-dark);
+      z-index: 2;
+      box-shadow: 0 8px 16px rgba(74, 53, 37, 0.14);
+    }
+
+    .gift-body::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 100%;
+      background: linear-gradient(180deg, #ffe299, var(--gold));
+      border-left: 2px solid var(--brown-dark);
+      border-right: 2px solid var(--brown-dark);
+    }
+
+    .gift-box-wrap.opened .gift-lid {
+      transform: translateY(-48px) rotate(-18deg);
+      opacity: 0.85;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #8b6244, var(--brown-dark));
+      color: #fffaf2;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(74, 53, 37, 0.22);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 11px 24px rgba(74, 53, 37, 0.28);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5b85c, #b88326);
+      color: #fffdf8;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 7px 18px rgba(184, 131, 38, 0.25);
+      transition: transform 0.22s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+    }
+
+    /* قسم الحكاية والصور — مثبتة بالكامل بدون أي إخفاء أو تكبير */
+    .story-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-header-badge {
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 16px 20px;
+      text-align: center;
+      border: 1.5px solid rgba(166, 124, 91, 0.22);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-header-badge h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--brown-dark);
+    }
+
+    .memory-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 14px;
+      border: 1.5px solid rgba(166, 124, 91, 0.18);
+      box-shadow: var(--shadow-soft);
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .memory-img-frame {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #faf4ec;
+      position: relative;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .memory-img-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .memory-caption {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #faf3ea;
+      border-radius: 16px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.75;
+      text-align: center;
+    }
+
+    /* التايمر المباشر */
+    .timer-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      margin-bottom: 16px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .timer-box {
+      background: linear-gradient(160deg, #fbf4ea, #f1e3d1);
+      border: 1.5px solid rgba(166, 124, 91, 0.25);
+      border-radius: 18px;
+      padding: 12px 6px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .timer-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      line-height: 1.2;
+    }
+
+    .timer-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brown-mid);
+      margin-top: 3px;
+    }
+
+    .timer-story-text {
+      background: #faf3ea;
+      border-radius: 18px;
+      padding: 16px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.85;
+    }
+
+    /* ركن لالا */
+    .lala-subtitle {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brown-mid);
+      margin-top: 4px;
+      margin-bottom: 14px;
+    }
+
+    .lala-bubble {
+      display: none;
+      margin: 0 auto 14px;
+      max-width: 340px;
+      background: #ffffff;
+      border: 2px solid var(--brown-soft);
+      border-radius: 20px;
+      padding: 12px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      box-shadow: 0 8px 20px rgba(74, 53, 37, 0.12);
+      animation: popBubble 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .lala-bubble.show {
+      display: block;
+    }
+
+    @keyframes popBubble {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .lala-avatar-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+
+    .lala-avatar-btn:hover {
+      transform: scale(1.06) translateY(-3px);
+    }
+
+    /* تورتة دودو — 29 شمعة */
+    .cake-sub {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--brown-mid);
+      margin-top: 4px;
+      margin-bottom: 16px;
+    }
+
+    .candles-area {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      max-width: 420px;
+      margin: 0 auto 12px;
+      padding: 10px 8px;
+      background: #fdf7ef;
+      border-radius: 18px;
+      border: 1px dashed rgba(166, 124, 91, 0.3);
+    }
+
+    .candle {
+      width: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+
+    .candle:hover {
+      transform: translateY(-2px);
+    }
+
+    .flame {
+      width: 10px;
+      height: 15px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 35%, #fffbe0, #ffd24c 55%, #ff8c24 100%);
+      box-shadow: 0 0 10px rgba(255, 180, 50, 0.9), 0 0 18px rgba(255, 140, 36, 0.5);
+      margin-bottom: 2px;
+      transform-origin: bottom center;
+      animation: flicker 0.45s ease-in-out infinite alternate;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .candle.blown .flame {
+      opacity: 0;
+      transform: scale(0.1);
+      animation: none;
+    }
+
+    .smoke {
+      font-size: 10px;
+      opacity: 0;
+      height: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .candle.blown .smoke {
+      opacity: 0.85;
+      height: auto;
+    }
+
+    .candle-stick {
+      width: 10px;
+      height: 28px;
+      border-radius: 4px 4px 2px 2px;
+      border: 1px solid rgba(74, 53, 37, 0.25);
+    }
+
+    .candle:nth-child(3n+1) .candle-stick { background: linear-gradient(180deg, #f5b7b1, #e08a80); }
+    .candle:nth-child(3n+2) .candle-stick { background: linear-gradient(180deg, #f9e29c, #dfb047); }
+    .candle:nth-child(3n)   .candle-stick { background: linear-gradient(180deg, #f8d7da, #e5a9b0); }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.08) rotate(3deg); }
+    }
+
+    .cake-visual {
+      width: 240px;
+      margin: 4px auto 16px;
+    }
+
+    .cake-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cake-status {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brown-mid);
+      min-height: 22px;
+    }
+
+    /* كارت رسالة لحبيبي في الآخر */
+    .letter-card {
+      position: relative;
+      background: linear-gradient(160deg, #fffdf9, #f9efe2);
+      border: 2px solid rgba(166, 124, 91, 0.28);
+    }
+
+    .corner-flower {
+      position: absolute;
+      top: 10px;
+      font-size: 20px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .corner-flower.right { right: 14px; }
+    .corner-flower.left  { left: 14px; }
+
+    /* مودال الجواب Vintage */
+    .vintage-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 29, 18, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 2000;
+      overflow-y: auto;
+    }
+
+    .vintage-modal-backdrop.open {
+      display: flex;
+    }
+
+    .vintage-paper {
+      width: 100%;
+      max-width: 490px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at top left, rgba(180, 138, 86, 0.14), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(139, 98, 68, 0.16), transparent 50%),
+        linear-gradient(180deg, #f8eedc 0%, #f2e3c6 100%);
+      color: #3b2818;
+      border-radius: 18px;
+      padding: 28px 22px;
+      border: 2px solid #b88f5a;
+      box-shadow:
+        0 20px 50px rgba(25, 15, 7, 0.45),
+        inset 0 0 0 6px rgba(255, 250, 238, 0.55);
+      position: relative;
+      animation: paperUnfold 0.4s ease;
+    }
+
+    @keyframes paperUnfold {
+      0% { transform: scale(0.9) translateY(16px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .vintage-header {
+      font-family: 'Amiri', serif;
+      font-size: 26px;
+      font-weight: 700;
+      text-align: center;
+      color: #5a381e;
+      border-bottom: 1px dashed rgba(122, 88, 63, 0.45);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .vintage-body {
+      font-family: 'Amiri', serif;
+      font-size: 19.5px;
+      line-height: 1.95;
+      color: #3d2a1a;
+      text-align: right;
+      white-space: pre-line;
+    }
+
+    .vintage-sign {
+      margin-top: 22px;
+      text-align: left;
+      font-family: 'Amiri', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #5c3a21;
+      line-height: 1.7;
+    }
+
+    .close-vintage-btn {
+      margin-top: 22px;
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: none;
+      background: #5c3a21;
+      color: #fff8eb;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+
+    /* أيقونة لالا الثابتة في الزاوية السفلية */
+    .corner-lala-fab {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 120;
+      filter: drop-shadow(0 6px 12px rgba(74, 53, 37, 0.25));
+      transition: transform 0.22s ease;
+    }
+
+    .corner-lala-fab:hover {
+      transform: scale(1.1) rotate(-4deg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- قلوب بني صغنونة بتتحرك -->
+  <div class="hearts-layer" id="heartsLayer"></div>
+
+  <!-- زينة جولد -->
+  <div class="confetti-layer" id="confettiLayer"></div>
+
+  <!-- زرار الصوت الدائري فوق على الشمال -->
+  <button class="audio-btn" id="audioToggle" title="تشغيل / إيقاف موسيقى عيد الميلاد" aria-label="تشغيل أو إيقاف الموسيقى">
+    🔊
+  </button>
+
+  <main class="container">
+
+    <!-- 1. جملة البداية -->
+    <div class="intro-banner">
+      <h1>النهارده عيد ميلاد حبيبي ،يلا ننزل تحت شويه 🫣</h1>
+      <div class="scroll-hint">⬇️ انزل تحت وابدأ المفاجأة</div>
+    </div>
+
+    <!-- 2. ستيكر بوبو ودودو -->
+    <div class="card">
+      <div style="width:100%; max-width:340px; margin:0 auto; border-radius:18px; overflow:hidden; background:#faf4ec; min-height:170px; display:flex; align-items:center; justify-content:center;">
+        <img id="bubuDuduStickerImg" src="bubu_dudu_kiss.png" alt="بوبو بيبوس دودو" style="width:100%; height:auto; max-height:280px; object-fit:contain; display:block;" />
+      </div>
+    </div>
+
+    <!-- 3. بوكس الهدايا للنونو بتاعي -->
+    <div class="card" id="giftSection">
+      <div class="gift-title">للنونو بتاعي 🎁</div>
+      <div class="gift-box-wrap" id="giftBoxWrap" onclick="openGift()">
+        <div class="gift-lid"></div>
+        <div class="gift-body"></div>
+      </div>
+      <button class="btn-primary" onclick="openGift()">يلا نفتح الهدية ✨</button>
+    </div>
+
+    <!-- 4. نشوف حكايتنا من الاول + 6 صور -->
+    <section class="story-section" id="storySection">
+      <div class="section-header-badge">
+        <h2>نشوف حكايتنا من الاول 📖🤎</h2>
+      </div>
+
+      <!-- الصورة 1 -->
+      <article class="memory-card">
+        <div class="memory-img-frame">
+          <img src="photo1.webp" alt="الصورة الأولى من حكايتنا" />
+        </div>
+        <div class="memory-caption">اول صورة لينا واول مره شوفنا بعض وكنا صحاب😉</div>
+      </article>
+
+      <!-- الصورة 2 -->
+      <article class="memory-card">
+        <div class="memory-img-frame">
+          <img src="photo2.jpg" alt="الصورة الثانية من حكايتنا" />
+        </div>
+        <div class="memory-caption">اول خروجه لينا لوحدنا 🥹❤️</div>
+      </article>
+
+      <!-- الصورة 3 -->
+      <article class="memory-card">
+        <div class="memory-img-frame">
+          <img src="1000817848.webp" alt="الصورة الثالثة من حكايتنا" />
+        </div>
+        <div class="memory-caption">اليوم ده مميز عندي بكل تفاصيله عشان من وقتها واحنا عيله واحده و انت بقيت حبيبي قصادهم خلاص 🥹</div>
+      </article>
+
+      <!-- الصورة 4 -->
+      <article class="memory-card">
+        <div class="memory-img-frame">
+          <img src="1000817849.jpg" alt="الصورة الرابعة من حكايتنا" />
+        </div>
+        <div class="memory-caption">واحنا في شقتنا اول مره اشوفها 🥹</div>
+      </article>
+
+      <!-- الصورة 5 -->
+      <article class="memory-card">
+        <div class="memory-img-frame">
+          <img src="1000817850.webp" alt="الصورة الخامسة من حكايتنا" />
+        </div>
+        <div class="memory-caption">شايف صورتنا منوره عندك ازاي🫣😂❤️</div>
+      </article>
+
+      <!-- الصورة 6 -->
+      <article class="memory-card">
+        <div class="memory-img-frame">
+          <img src="1000817731.webp" alt="الصورة السادسة من حكايتنا" />
+        </div>
+        <div class="memory-caption">مكاني اللي بلاقي فيه الامان ،دايما جمبك🫂</div>
+      </article>
+    </section>
+
+    <!-- 5. التايمر المباشر من 28/8/2026 -->
+    <div class="card" id="timerSection">
+      <div class="timer-title">من يوم 28 / 8 / 2026 ⏳🤎</div>
+      <div class="timer-grid">
+        <div class="timer-box">
+          <div class="timer-num" id="tYears">0</div>
+          <div class="timer-label">سنين</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-num" id="tMonths">0</div>
+          <div class="timer-label">شهور</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-num" id="tWeeks">0</div>
+          <div class="timer-label">أسابيع</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-num" id="tDays">0</div>
+          <div class="timer-label">أيام</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-num" id="tHours">0</div>
+          <div class="timer-label">ساعات</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-num" id="tMinutes">0</div>
+          <div class="timer-label">دقايق</div>
+        </div>
+      </div>
+      <div class="timer-story-text">
+        دا تاريخ يوم ما بقينا مع بعض فيه و عرفنا مشاعر بعض<br/>
+        اللحظه اللي بدأت فيها حياتي بجد و عرفت يعني ايه حب 👩🏻‍❤️‍👨🏻
+      </div>
+    </div>
+
+    <!-- 6. ركن لالا -->
+    <div class="card" id="lalaSection">
+      <h2 style="font-size:21px; font-weight:800;">لالا بتقولك حاجه</h2>
+      <div class="lala-subtitle">دوس علي لالا</div>
+
+      <div class="lala-bubble" id="lalaBubble">كل سنه وانت طيب ياعمو فادي💘</div>
+
+      <button class="lala-avatar-btn" onclick="talkLala()" aria-label="دوس علي لالا">
+        <svg width="128" height="128" viewBox="0 0 140 140">
+          <ellipse cx="32" cy="62" rx="14" ry="26" transform="rotate(14 32 62)" fill="#1d1917" stroke="#0d0b0a" stroke-width="2.5"/>
+          <ellipse cx="108" cy="62" rx="14" ry="26" transform="rotate(-14 108 62)" fill="#1d1917" stroke="#0d0b0a" stroke-width="2.5"/>
+          <ellipse cx="70" cy="108" rx="30" ry="22" fill="#1d1917" stroke="#0d0b0a" stroke-width="2.5"/>
+          <ellipse cx="70" cy="106" rx="11" ry="9" fill="#f7f4ef"/>
+          <rect x="46" y="114" width="14" height="15" rx="7" fill="#1d1917" stroke="#0d0b0a" stroke-width="2"/>
+          <rect x="80" y="114" width="14" height="15" rx="7" fill="#1d1917" stroke="#0d0b0a" stroke-width="2"/>
+          <ellipse cx="70" cy="62" rx="36" ry="31" fill="#1d1917" stroke="#0d0b0a" stroke-width="2.5"/>
+          <circle cx="55" cy="56" r="5.2" fill="#ffffff"/>
+          <circle cx="55.5" cy="56.5" r="3" fill="#0d0b0a"/>
+          <circle cx="85" cy="56" r="5.2" fill="#ffffff"/>
+          <circle cx="84.5" cy="56.5" r="3" fill="#0d0b0a"/>
+          <ellipse cx="70" cy="70" rx="17" ry="12.5" fill="#faf7f2" stroke="#0d0b0a" stroke-width="1.8"/>
+          <ellipse cx="70" cy="65.5" rx="5.5" ry="3.8" fill="#090808"/>
+          <path d="M62 73 Q70 79 78 73" stroke="#090808" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M70 69 L70 75" stroke="#090808" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div>
+        <button class="btn-primary" style="padding:9px 22px; font-size:14px;" onclick="talkLala()">
+          دوس علي لالا 🐾
+        </button>
+      </div>
+    </div>
+
+    <!-- 7. تورتة دودو — 29 شمعة -->
+    <div class="card" id="cakeSection">
+      <h2 style="font-size:22px; font-weight:800;">تورتة دودو 🎂</h2>
+      <div class="cake-sub">أو دوس على كل شمعة لوحدها عشان تطفيها</div>
+
+      <div class="candles-area" id="candlesContainer"></div>
+
+      <div class="cake-visual">
+        <svg viewBox="0 0 240 125" width="240" height="125">
+          <ellipse cx="120" cy="112" rx="96" ry="10" fill="#e6cfa8" stroke="#4a3525" stroke-width="2"/>
+          <rect x="34" y="64" width="172" height="44" rx="14" fill="#f6cfd0" stroke="#4a3525" stroke-width="2.2"/>
+          <path d="M36 73 Q56 82 76 73 T116 73 T156 73 T204 73 L204 64 L36 64 Z" fill="#fffaf4"/>
+          <rect x="58" y="30" width="124" height="36" rx="12" fill="#e8999a" stroke="#4a3525" stroke-width="2.2"/>
+          <path d="M60 38 Q78 46 96 38 T132 38 T180 38 L180 30 L60 30 Z" fill="#fffaf4"/>
+          <circle cx="120" cy="87" r="15" fill="#fffdf8" stroke="#d4a349" stroke-width="2.5"/>
+          <text x="120" y="92" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="800" font-size="13" fill="#4a3525">29</text>
+        </svg>
+      </div>
+
+      <div class="cake-status" id="cakeStatus">الشموع المضيئة: 29 / 29</div>
+
+      <div class="cake-actions" style="margin-top:10px;">
+        <button class="btn-gold" onclick="blowWithMic()">🎤 انفخ في المايك</button>
+        <button class="btn-primary" onclick="blowAllCandles()">🌬️ طفّي الشمع</button>
+      </div>
+    </div>
+
+    <!-- 8. مربع رسالة لحبيبي في الآخر -->
+    <div class="card letter-card" id="letterSection">
+      <span class="corner-flower right">🌸</span>
+      <span class="corner-flower left">🌸</span>
+      <h2 style="font-size:21px; font-weight:800; margin-bottom:8px;">رساله لحبيبي 💌</h2>
+      <p style="font-size:14.5px; color:var(--brown-mid); font-weight:700; margin-bottom:16px;">
+        دوس على الخانة عشان تفتح الجواب اللي كتبتهولك من قلبي ✨
+      </p>
+      <button class="btn-primary" onclick="openVintageLetter()">✉️ افتح رساله لحبيبي</button>
+    </div>
+
+  </main>
+
+  <!-- أيقونة لالا الصغنونة في الزاوية السفلية -->
+  <button class="corner-lala-fab" onclick="talkLalaCorner()" title="لالا بتقولك حاجه">
+    <svg width="58" height="58" viewBox="0 0 140 140">
+      <ellipse cx="32" cy="62" rx="14" ry="26" transform="rotate(14 32 62)" fill="#1d1917" stroke="#0d0b0a" stroke-width="3"/>
+      <ellipse cx="108" cy="62" rx="14" ry="26" transform="rotate(-14 108 62)" fill="#1d1917" stroke="#0d0b0a" stroke-width="3"/>
+      <ellipse cx="70" cy="108" rx="30" ry="22" fill="#1d1917" stroke="#0d0b0a" stroke-width="3"/>
+      <ellipse cx="70" cy="62" rx="36" ry="31" fill="#1d1917" stroke="#0d0b0a" stroke-width="3"/>
+      <circle cx="55" cy="56" r="5" fill="#fff"/>
+      <circle cx="55.5" cy="56.5" r="2.8" fill="#0d0b0a"/>
+      <circle cx="85" cy="56" r="5" fill="#fff"/>
+      <circle cx="84.5" cy="56.5" r="2.8" fill="#0d0b0a"/>
+      <ellipse cx="70" cy="70" rx="17" ry="12.5" fill="#faf7f2" stroke="#0d0b0a" stroke-width="2"/>
+      <ellipse cx="70" cy="65.5" rx="5.5" ry="3.8" fill="#090808"/>
+      <path d="M62 73 Q70 79 78 73" stroke="#090808" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <!-- مودال الجواب Vintage -->
+  <div class="vintage-modal-backdrop" id="vintageModal" onclick="closeVintageOnBackdrop(event)">
+    <div class="vintage-paper">
+      <div class="vintage-header">لحبيبي فادي</div>
+      <div class="vintage-body">مكنتش اتخيل في يوم ان انا اتحب كده ،يبقي معايا حد فاهمني وبيحبني و بيحتويني كده،عوضتني عن حاجات كتير و وجودك مخليني مبسوطه دايما و متطمنه جمبك ،بلاقي جمبك امان وهدوء جميل ،نفسي دايما اخليك اكتر واحد مبسوط في الدنيا و اديك كل الحب اللي تستاهله ،ابقي ليك المكان اللي تروحله وقت ما تبقي مبسوط او متضايق او حتي مش عارف انت حاسس بأيه ،ابقي ليك بيت قبل ما نعمل بيتنا 🫂
+بحبك وهفضل احبك لحد اخر لحظه يانونو و هفضل دايما yours زي ما انت mine كده يافدودي
+بحبك ياحبيبي 👩🏻‍❤️‍👨🏻</div>
+      <div class="vintage-sign">
+        حبيبتك مريم<br/>
+        ٩/١١
+      </div>
+      <button class="close-vintage-btn" onclick="closeVintageLetter()">إغلاق الجواب</button>
+    </div>
+  </div>
+
+  <script>
+    /* 1. قلوب بني صغنونة بتتحرك */
+    (function initBrownHearts() {
+      const layer = document.getElementById("heartsLayer");
+      for (let i = 0; i < 22; i++) {
+        const el = document.createElement("div");
+        el.className = "floating-heart";
+        el.textContent = "🤎";
+        el.style.left = (Math.random() * 96) + "%";
+        el.style.fontSize = (13 + Math.random() * 13) + "px";
+        el.style.animationDuration = (8 + Math.random() * 9) + "s";
+        el.style.animationDelay = (Math.random() * 10) + "s";
+        layer.appendChild(el);
+      }
+    })();
+
+    /* 2. موسيقى بيانو Happy Birthday to You */
+    let audioCtx = null;
+    let isPlayingMusic = false;
+    let musicLoopTimer = null;
+
+    const hbNotes = [
+      [392.00, 0.35], [392.00, 0.35], [440.00, 0.70], [392.00, 0.70], [523.25, 0.70], [493.88, 1.30],
+      [392.00, 0.35], [392.00, 0.35], [440.00, 0.70], [392.00, 0.70], [587.33, 0.70], [523.25, 1.30],
+      [392.00, 0.35], [392.00, 0.35], [783.99, 0.70], [659.25, 0.70], [523.25, 0.70], [493.88, 0.70], [440.00, 1.20],
+      [698.46, 0.35], [698.46, 0.35], [659.25, 0.70], [523.25, 0.70], [587.33, 0.70], [523.25, 1.50]
+    ];
+
+    function playPianoSequence() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      clearTimeout(musicLoopTimer);
+      let currentTime = audioCtx.currentTime + 0.05;
+
+      hbNotes.forEach(([freq, dur]) => {
+        if (!isPlayingMusic) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, currentTime);
+
+        gain.gain.setValueAtTime(0.0001, currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.11, currentTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, currentTime + dur);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(currentTime);
+        osc.stop(currentTime + dur + 0.02);
+
+        currentTime += dur + 0.04;
+      });
+
+      const totalDurationMs = (currentTime - audioCtx.currentTime) * 1000;
+      musicLoopTimer = setTimeout(() => {
+        if (isPlayingMusic) playPianoSequence();
+      }, totalDurationMs);
+    }
+
+    function toggleMusic(forcePlay = false) {
+      const btn = document.getElementById("audioToggle");
+      isPlayingMusic = forcePlay ? true : !isPlayingMusic;
+
+      if (isPlayingMusic) {
+        btn.textContent = "🔊";
+        btn.classList.add("playing");
+        playPianoSequence();
+      } else {
+        btn.textContent = "🔇";
+        btn.classList.remove("playing");
+        clearTimeout(musicLoopTimer);
+      }
+    }
+
+    document.getElementById("audioToggle").addEventListener("click", () => toggleMusic(false));
+
+    window.addEventListener("DOMContentLoaded", () => {
+      toggleMusic(true);
+      const unlockOnce = () => {
+        if (isPlayingMusic) playPianoSequence();
+        document.removeEventListener("touchstart", unlockOnce);
+        document.removeEventListener("click", unlockOnce);
+      };
+      document.addEventListener("touchstart", unlockOnce, { passive: true });
+      document.addEventListener("click", unlockOnce);
+    });
+
+    /* 3. زينة جولد */
+    function launchGoldConfetti(count = 75) {
+      const layer = document.getElementById("confettiLayer");
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        piece.className = "gold-piece";
+        piece.style.width = (7 + Math.random() * 8) + "px";
+        piece.style.height = (10 + Math.random() * 10) + "px";
+        piece.style.left = (Math.random() * 100) + "vw";
+        const duration = 2.2 + Math.random() * 2.2;
+        piece.style.animationDuration = duration + "s";
+        piece.style.animationDelay = (Math.random() * 0.65) + "s";
+        layer.appendChild(piece);
+        setTimeout(() => piece.remove(), (duration + 0.8) * 1000);
+      }
+    }
+
+    function triggerKissBurst() {
+      launchGoldConfetti(22);
+    }
+
+    function openGift() {
+      document.getElementById("giftBoxWrap").classList.add("opened");
+      launchGoldConfetti(90);
+      if (!isPlayingMusic) toggleMusic(true);
+      setTimeout(() => {
+        document.getElementById("storySection").scrollIntoView({ behavior: "smooth" });
+      }, 450);
+    }
+
+    /* 4. التايمر المباشر من 28/8/2026 */
+    const startDate = new Date(2026, 7, 28, 0, 0, 0);
+
+    function updateTimer() {
+      const now = new Date();
+      let diffMs = now - startDate;
+      if (diffMs < 0) diffMs = 0;
+
+      const totalMinutes = Math.floor(diffMs / 60000);
+      const totalHours = Math.floor(totalMinutes / 60);
+      const totalDays = Math.floor(totalHours / 24);
+
+      const years = Math.floor(totalDays / 365.25);
+      const remAfterYears = totalDays - Math.floor(years * 365.25);
+      const months = Math.floor(remAfterYears / 30.4375);
+      const remAfterMonths = Math.floor(remAfterYears - months * 30.4375);
+      const weeks = Math.floor(remAfterMonths / 7);
+      const days = remAfterMonths % 7;
+      const hours = totalHours % 24;
+      const minutes = totalMinutes % 60;
+
+      document.getElementById("tYears").textContent = years;
+      document.getElementById("tMonths").textContent = months;
+      document.getElementById("tWeeks").textContent = weeks;
+      document.getElementById("tDays").textContent = days;
+      document.getElementById("tHours").textContent = hours;
+      document.getElementById("tMinutes").textContent = minutes;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    /* 5. ركن لالا */
+    function talkLala() {
+      document.getElementById("lalaBubble").classList.add("show");
+      launchGoldConfetti(28);
+    }
+
+    function talkLalaCorner() {
+      document.getElementById("lalaSection").scrollIntoView({ behavior: "smooth" });
+      setTimeout(talkLala, 350);
+    }
+
+    /* 6. تورتة دودو — 29 شمعة */
+    const TOTAL_CANDLES = 29;
+    const candlesContainer = document.getElementById("candlesContainer");
+
+    for (let i = 1; i <= TOTAL_CANDLES; i++) {
+      const candle = document.createElement("div");
+      candle.className = "candle";
+      candle.title = `شمعة ${i}`;
+      candle.innerHTML = `
+        <div class="smoke">💨</div>
+        <div class="flame"></div>
+        <div class="candle-stick"></div>
+      `;
+      candle.addEventListener("click", () => {
+        candle.classList.toggle("blown");
+        updateCakeStatus();
+      });
+      candlesContainer.appendChild(candle);
+    }
+
+    function updateCakeStatus() {
+      const blownCount = document.querySelectorAll(".candle.blown").length;
+      const litCount = TOTAL_CANDLES - blownCount;
+      const statusEl = document.getElementById("cakeStatus");
+      if (litCount === 0) {
+        statusEl.textContent = "كل سنة وأنت طيب يا نونو! اتمنى أمنية حلوة 🎉🤎";
+        launchGoldConfetti(85);
+      } else {
+        statusEl.textContent = `الشموع المضيئة: ${litCount} / ${TOTAL_CANDLES}`;
+      }
+    }
+
+    function blowAllCandles() {
+      document.querySelectorAll(".candle").forEach(c => c.classList.add("blown"));
+      updateCakeStatus();
+    }
+
+    async function blowWithMic() {
+      const statusEl = document.getElementById("cakeStatus");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        blowAllCandles();
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const mic = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        mic.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        statusEl.textContent = "🎤 انفخ في المايك دلوقتي عشان تطفي الشموع...";
+
+        const startCheck = Date.now();
+        const checkLevel = () => {
+          analyser.getByteFrequencyData(data);
+          const avg = data.reduce((a, b) => a + b, 0) / data.length;
+          if (avg > 55) {
+            blowAllCandles();
+            stream.getTracks().forEach(t => t.stop());
+            ctx.close();
+            return;
+          }
+          if (Date.now() - startCheck < 6000) {
+            requestAnimationFrame(checkLevel);
+          } else {
+            stream.getTracks().forEach(t => t.stop());
+            ctx.close();
+            statusEl.textContent = "مسمعناش نفخة قوية، دوس «طفّي الشمع» أو اضغط على الشموع 🎂";
+          }
+        };
+        checkLevel();
+      } catch (e) {
+        blowAllCandles();
+      }
+    }
+
+    /* 7. جواب Vintage */
+    function openVintageLetter() {
+      document.getElementById("vintageModal").classList.add("open");
+      launchGoldConfetti(45);
+    }
+
+    function closeVintageLetter() {
+      document.getElementById("vintageModal").classList.remove("open");
+    }
+
+    function closeVintageOnBackdrop(e) {
+      if (e.target.id === "vintageModal") {
+        closeVintageLetter();
+      }
+    }
+  
+    /* رابط ستيكر بوبو ودودو الأصلي — حطي اللينك المباشر هنا لو هترفعيها كصورة أونلاين */
+    const BUBU_DUDU_STICKER_URL = "";
+    window.addEventListener("DOMContentLoaded", () => {
+      const sImg = document.getElementById("bubuDuduStickerImg");
+      if (sImg && BUBU_DUDU_STICKER_URL.trim()) {
+        sImg.src = BUBU_DUDU_STICKER_URL.trim();
+      }
+    });
+
+  </script>
+</body>
+</html>
